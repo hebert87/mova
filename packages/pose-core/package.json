@@ -1,0 +1,18 @@
+{
+  "name": "@mova/pose-core",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Platform-independent pose analysis: landmark types, geometry, rep counting and form rules",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "vitest": "^5.1.2"
+  }
+}
