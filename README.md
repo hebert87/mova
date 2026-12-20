@@ -6,11 +6,11 @@ Mova uses on-device pose estimation to count reps, analyze exercise form and sug
 
 ## Repository layout
 
-| Path | What it is |
-|---|---|
+| Path                 | What it is                                                                             |
+| -------------------- | -------------------------------------------------------------------------------------- |
 | `packages/pose-core` | Platform-independent TypeScript: landmark types, geometry, rep counting and form rules |
-| `apps/web-lab` | Browser prototype: webcam + MediaPipe + skeleton overlay |
-| `docs/adr` | Architecture Decision Records |
+| `apps/web-lab`       | Browser prototype: webcam + MediaPipe + skeleton overlay                               |
+| `docs/adr`           | Architecture Decision Records                                                          |
 
 ## Requirements
 

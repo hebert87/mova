@@ -1,0 +1,23 @@
+{
+  "name": "@mova/web-lab",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Browser prototype: webcam pose detection with skeleton overlay",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -p tsconfig.json && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@mediapipe/tasks-vision": "^1.5.0",
+    "@mova/pose-core": "*"
+  },
+  "devDependencies": {
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  }
+}

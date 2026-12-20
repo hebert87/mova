@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mova Web Lab</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <main id="app">
+      <h1>Mova Web Lab</h1>
+
+      <div class="controls">
+        <button id="start-camera" type="button">Start camera</button>
+        <button id="stop-camera" type="button" disabled>Stop</button>
+      </div>
+
+      <p id="status" role="status">Camera is off.</p>
+
+      <!-- The canvas sits exactly on top of the video; the skeleton is drawn on it. -->
+      <div id="stage" class="stage" hidden>
+        <!-- playsinline + muted let the video play without going fullscreen on phones -->
+        <video id="camera-video" playsinline muted></video>
+        <canvas id="skeleton-canvas"></canvas>
+      </div>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

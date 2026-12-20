@@ -1,0 +1,58 @@
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: #111;
+  color: #eee;
+}
+
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.controls {
+  display: flex;
+  gap: 0.5rem;
+}
+
+button {
+  font: inherit;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* The stage holds the video and the canvas on top of it. */
+.stage {
+  position: relative;
+}
+
+.stage[hidden] {
+  display: none;
+}
+
+/* Mirror only how they look, not the pixel data. The video and the canvas
+   must get the same flip, or the skeleton would be on the wrong side. */
+#camera-video,
+#skeleton-canvas {
+  display: block;
+  width: 100%;
+  transform: scaleX(-1);
+}
+
+#camera-video {
+  background: #000;
+}
+
+/* Stretch the canvas over the video; clicks pass through to the page. */
+#skeleton-canvas {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  pointer-events: none;
+}
