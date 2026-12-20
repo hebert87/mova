@@ -27,10 +27,32 @@ button:disabled {
   opacity: 0.5;
 }
 
-/* Mirror only how the video looks, not the pixel data.
-   The skeleton overlay will need the same flip later. */
-#camera-video {
+/* The stage holds the video and the canvas on top of it. */
+.stage {
+  position: relative;
+}
+
+.stage[hidden] {
+  display: none;
+}
+
+/* Mirror only how they look, not the pixel data. The video and the canvas
+   must get the same flip, or the skeleton would be on the wrong side. */
+#camera-video,
+#skeleton-canvas {
+  display: block;
   width: 100%;
   transform: scaleX(-1);
+}
+
+#camera-video {
   background: #000;
+}
+
+/* Stretch the canvas over the video; clicks pass through to the page. */
+#skeleton-canvas {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  pointer-events: none;
 }

@@ -17,8 +17,12 @@
 
       <p id="status" role="status">Camera is off.</p>
 
-      <!-- playsinline + muted let the video play without going fullscreen on phones -->
-      <video id="camera-video" playsinline muted hidden></video>
+      <!-- The canvas sits exactly on top of the video; the skeleton is drawn on it. -->
+      <div id="stage" class="stage" hidden>
+        <!-- playsinline + muted let the video play without going fullscreen on phones -->
+        <video id="camera-video" playsinline muted></video>
+        <canvas id="skeleton-canvas"></canvas>
+      </div>
     </main>
     <script type="module" src="/src/main.ts"></script>
   </body>

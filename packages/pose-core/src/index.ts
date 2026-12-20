@@ -6,3 +6,4 @@ export {
   isVisible,
   type Landmark,
 } from './landmarks';
+export { SKELETON_BONES, SKELETON_JOINTS, type Bone } from './skeleton';

@@ -2,6 +2,7 @@ import { isVisible } from '@mova/pose-core';
 import { startCamera, stopCamera } from './camera';
 import { describeCameraError } from './camera-errors';
 import { createPoseDetector, type PoseDetector } from './pose-detector';
+import { clearSkeleton, drawSkeleton, matchCanvasToVideo } from './skeleton-overlay';
 
 /** Finds an element by id and fails loudly if the HTML is missing it. */
 function getElement<T extends HTMLElement>(id: string): T {
@@ -12,7 +13,9 @@ function getElement<T extends HTMLElement>(id: string): T {
 
 const startButton = getElement<HTMLButtonElement>('start-camera');
 const stopButton = getElement<HTMLButtonElement>('stop-camera');
+const stage = getElement<HTMLDivElement>('stage');
 const video = getElement<HTMLVideoElement>('camera-video');
+const canvas = getElement<HTMLCanvasElement>('skeleton-canvas');
 const status = getElement<HTMLParagraphElement>('status');
 
 // The running camera stream, or null while the camera is off.
@@ -31,7 +34,9 @@ startButton.addEventListener('click', async () => {
 
   try {
     stream = await startCamera(video);
-    video.hidden = false;
+    // Safe now: startCamera waited for loadedmetadata, so the video knows its size.
+    matchCanvasToVideo(canvas, video);
+    stage.hidden = false;
     stopButton.disabled = false;
   } catch (error) {
     // Keep the full error in the console for debugging; show the user a clear message.
@@ -70,7 +75,8 @@ stopButton.addEventListener('click', () => {
   stopCamera(stream, video);
   stream = null;
 
-  video.hidden = true;
+  clearSkeleton(canvas);
+  stage.hidden = true;
   stopButton.disabled = true;
   startButton.disabled = false;
   status.textContent = 'Camera is off.';
@@ -86,9 +92,11 @@ function onFrame(): void {
     const points = detector.detect(video, performance.now());
 
     if (points) {
+      drawSkeleton(canvas, points);
       const visibleCount = points.filter((point) => isVisible(point)).length;
       status.textContent = `Body found — ${points.length} points (${visibleCount} clearly visible)`;
     } else {
+      clearSkeleton(canvas);
       status.textContent = 'No body found. Step back so your whole body is in view.';
     }
   }
