@@ -13,6 +13,7 @@
     "test:watch": "vitest"
   },
   "dependencies": {
+    "@mediapipe/tasks-vision": "^1.5.0",
     "@mova/pose-core": "*"
   },
   "devDependencies": {

@@ -1,2 +1,8 @@
 // Public API of @mova/pose-core. Everything other packages may use is exported from here.
-export {};
+export {
+  DEFAULT_MIN_VISIBILITY,
+  POSE_LANDMARK_COUNT,
+  PoseLandmark,
+  isVisible,
+  type Landmark,
+} from './landmarks';
